@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Meemee Blooms — Little Things, Made with Love</title>
+  <meta name="description" content="Meemee Blooms mobile storefront with effortless WhatsApp ordering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Desktop quick-flow bar (customer navigation only — no admin controls) -->
+  <aside class="flow-toolbar" aria-label="App navigation shortcuts">
+    <div class="flow-toolbar-brand">Meemee Blooms</div>
+    <button type="button" class="flow-chip" data-action="replay-splash">Replay Splash</button>
+    <button type="button" class="flow-chip" data-nav="home">Home</button>
+    <button type="button" class="flow-chip" data-nav="store">Store</button>
+    <button type="button" class="flow-chip" data-action="open-wishlist">Wishlist</button>
+    <button type="button" class="flow-chip" data-action="open-cart">Cart</button>
+    <button type="button" class="flow-chip" data-nav="order">Place Order</button>
+  </aside>
+
+  <main class="app-shell" id="app" aria-label="Meemee Blooms mobile app">
+    <!-- ==================== SPLASH SCREEN (start -> end) ==================== -->
+    <section class="screen screen-splash is-active" id="screen-splash" data-state="start" aria-label="Welcome screen">
+      <span class="splash-blob splash-blob-tl" aria-hidden="true"></span>
+      <span class="splash-blob splash-blob-br" aria-hidden="true"></span>
+
+      <span class="splash-sparkle sp-1" aria-hidden="true">✦</span>
+      <span class="splash-sparkle sp-2" aria-hidden="true">✦</span>
+      <span class="splash-sparkle sp-3" aria-hidden="true">✧</span>
+      <span class="splash-sparkle sp-4" aria-hidden="true">✿</span>
+      <span class="splash-sparkle sp-5" aria-hidden="true">♡</span>
+      <span class="splash-sparkle sp-6" aria-hidden="true">♡</span>
+      <svg class="splash-leaf leaf-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M12 52C12 28 28 12 52 12C52 36 36 52 12 52Z" fill="#90B84D" opacity="0.8"/>
+        <path d="M14 50L44 20" stroke="#5E7F2C" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="18" cy="20" r="8" fill="#F8C947" opacity="0.85"/>
+        <circle cx="18" cy="20" r="3" fill="#B67617"/>
+      </svg>
+      <svg class="splash-leaf leaf-br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M52 52C52 28 36 12 12 12C12 36 28 52 52 52Z" fill="#7CA73E" opacity="0.85"/>
+        <path d="M50 50L20 20" stroke="#527422" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+
+      <div class="splash-inner">
+        <div class="splash-logo-wrap">
+          <div class="brand-logo brand-logo-lg" aria-label="Meemee Blooms">
+            <span class="brand-script">Meemee</span>
+            <span class="brand-script brand-script-sub">Blooms</span>
+            <svg class="brand-daisy" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="8" r="4.5" fill="#F8C947"/>
+              <circle cx="24" cy="14" r="4.5" fill="#F8C947"/>
+              <circle cx="21" cy="23" r="4.5" fill="#F8C947"/>
+              <circle cx="11" cy="23" r="4.5" fill="#F8C947"/>
+              <circle cx="8" cy="14" r="4.5" fill="#F8C947"/>
+              <circle cx="16" cy="16" r="4.2" fill="#8D5524"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="splash-bouquet-wrap">
+          <img
+            src="assets/hero-bouquet.jpg"
+            alt="Hand-wrapped sunflower and white tulip bouquet with golden ribbon"
+            class="splash-bouquet"
+          />
+          <div class="splash-tag-badge">Meemee Blooms ♡</div>
+        </div>
+
+        <div class="splash-footer">
+          <button type="button" class="btn-shop-now" id="btn-shop-now" disabled aria-label="Shop Now">
+            <span>Shop Now</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z"/>
+            </svg>
+          </button>
+          <p class="splash-tagline">
+            Little Things,<br />Made with Love <span class="heart-outline" aria-hidden="true">♡</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHARED TOP HEADER (Home / Store) ==================== -->
+    <header class="app-header" id="app-header" hidden>
+      <button type="button" class="icon-btn" id="btn-menu" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <path d="M4 7h16M4 12h12M4 17h16"/>
+        </svg>
+      </button>
+
+      <button type="button" class="brand-header-btn" data-nav="home" aria-label="Meemee Blooms Home">
+        <span class="brand-script brand-script-sm">Meemee</span>
+        <span class="brand-script brand-script-sm-sub">Blooms</span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn icon-btn-circle" id="btn-search-toggle" aria-label="Toggle search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn icon-btn-circle" id="btn-header-cart" aria-label="Open cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="17" cy="20" r="1.5"/>
+            <path d="M3 4h2l2.4 10.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 7H6"/>
+          </svg>
+          <span class="badge-dot" id="header-cart-badge" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Search Bar -->
+    <div class="search-bar-wrap" id="search-bar-wrap" hidden>
+      <div class="search-input-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input type="search" id="search-input" placeholder="Search products..." autocomplete="off" />
+        <button type="button" class="search-clear" id="btn-search-clear" aria-label="Clear search" hidden>×</button>
+      </div>
+    </div>
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section class="screen screen-scroll" id="screen-home" aria-label="Home">
+      <div class="screen-content">
+        <div class="hero-carousel" aria-roledescription="carousel" aria-label="Featured banners">
+          <div class="carousel-track" id="carousel-track"></div>
+          <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Banner slides"></div>
+        </div>
+
+        <div class="category-tiles" role="list" aria-label="Categories">
+          <button type="button" class="cat-tile" data-nav="store" data-category="all" aria-label="All">
+            <span class="cat-square"></span>
+          </button>
+          <button type="button" class="cat-tile" data-nav="store" data-category="bouquets" aria-label="Bouquets">
+            <span class="cat-square"></span>
+          </button>
+          <button type="button" class="cat-tile" data-nav="store" data-category="tulips" aria-label="Tulips">
+            <span class="cat-square"></span>
+          </button>
+          <button type="button" class="cat-tile" data-nav="store" data-category="mini" aria-label="Mini">
+            <span class="cat-square"></span>
+          </button>
+          <button type="button" class="cat-tile" data-nav="store" data-category="gifts" aria-label="Gifts">
+            <span class="cat-square"></span>
+          </button>
+        </div>
+
+        <div class="section-head">
+          <h1 class="section-title">Best Collection</h1>
+          <button type="button" class="section-link" id="home-section-action" data-nav="store" hidden>See all</button>
+        </div>
+        <div class="product-grid" id="home-best-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STORE SCREEN ==================== -->
+    <section class="screen screen-scroll" id="screen-store" aria-label="Store">
+      <div class="screen-content">
+        <div class="store-top">
+          <h1 class="section-title">Store</h1>
+          <span class="store-count" id="store-count">0 items</span>
+        </div>
+
+        <div class="filter-chips" id="store-filters" role="tablist" aria-label="Filter products">
+          <button type="button" class="chip is-active" data-category="all">All</button>
+          <button type="button" class="chip" data-category="bouquets">Bouquets</button>
+          <button type="button" class="chip" data-category="tulips">Tulips</button>
+          <button type="button" class="chip" data-category="mini">Mini</button>
+          <button type="button" class="chip" data-category="gifts">Gifts</button>
+        </div>
+
+        <div class="product-grid" id="store-grid"></div>
+        <div class="empty-state" id="store-empty" hidden>
+          <div class="empty-emoji" aria-hidden="true">🌼</div>
+          <h3>No matching products</h3>
+          <p>Try clearing your search or choosing another category.</p>
+          <button type="button" class="btn-primary-yellow" id="btn-reset-filters">Clear Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLACE YOUR ORDER SCREEN ==================== -->
+    <section class="screen screen-scroll screen-order" id="screen-order" aria-label="Place Your Order">
+      <div class="order-top-bar">
+        <button type="button" class="icon-btn" id="btn-order-back" aria-label="Go back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <h1 class="order-title">Place Your Order</h1>
+        <span style="width:36px" aria-hidden="true"></span>
+      </div>
+
+      <div class="screen-content order-content">
+        <div class="order-summary-card" id="order-summary-card">
+          <div class="order-summary-head">
+            <span id="order-summary-label">Selected Items</span>
+            <button type="button" class="link-btn" id="btn-edit-cart">Edit Cart</button>
+          </div>
+          <div id="order-summary-body" class="order-summary-body"></div>
+        </div>
+
+        <form class="order-form-card" id="order-form" novalidate>
+          <div class="form-field">
+            <label for="order-name" class="sr-only">Name</label>
+            <input type="text" id="order-name" name="name" placeholder="Name" required />
+            <span class="field-error" id="err-name"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="order-phone" class="sr-only">Phone Number</label>
+            <input type="tel" id="order-phone" name="phone" placeholder="Phone Number" required />
+            <span class="field-error" id="err-phone"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="order-city" class="sr-only">City</label>
+            <input type="text" id="order-city" name="city" placeholder="City" required />
+            <span class="field-error" id="err-city"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="order-address" class="sr-only">Full delivery address</label>
+            <textarea
+              id="order-address"
+              name="address"
+              rows="3"
+              placeholder="Full delivery address (House No., Street, Area)"
+              required
+            ></textarea>
+            <span class="field-error" id="err-address"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="order-pincode" class="sr-only">Pincode</label>
+            <input
+              type="text"
+              id="order-pincode"
+              name="pincode"
+              placeholder="6-digit Pincode"
+              inputmode="numeric"
+              maxlength="6"
+              pattern="[0-9]{6}"
+              required
+            />
+            <span class="field-error" id="err-pincode"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="order-description" class="sr-only">Order notes (optional)</label>
+            <textarea id="order-description" name="description" rows="4" placeholder="Order notes (optional)"></textarea>
+          </div>
+        </form>
+
+        <div class="order-submit-wrap">
+          <button type="submit" form="order-form" class="btn-whatsapp" id="btn-send-whatsapp">
+            <span>Send On</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/>
+            </svg>
+          </button>
+          <p class="redirect-caption">Redirect to WhatsApp</p>
+        </div>
+
+        <div class="order-brand-footer" aria-hidden="true">
+          <span class="brand-script brand-script-sm">Meemee</span>
+          <span class="brand-script brand-script-sm-sub">Blooms</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHARED BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Primary navigation" hidden>
+      <button type="button" class="nav-item is-active" data-nav="home" aria-label="Home">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="store" aria-label="Store">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.8"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.8"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.8"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.8"/>
+        </svg>
+        <span>Store</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav-wishlist" data-action="open-wishlist" aria-label="Wishlist">
+        <span class="nav-icon-wrap">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20.5s-7.5-4.7-9.3-9C1.2 8 3.4 4.5 7 4.5c2 0 3.6 1 5 2.7 1.4-1.7 3-2.7 5-2.7 3.6 0 5.8 3.5 4.3 7-1.8 4.3-9.3 9-9.3 9z"/>
+          </svg>
+          <span class="nav-badge" id="nav-wishlist-badge" hidden>0</span>
+        </span>
+        <span>Wishlist</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav-cart" data-action="open-cart" aria-label="Cart">
+        <span class="nav-icon-wrap">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="nav-badge" id="nav-cart-badge" hidden>0</span>
+        </span>
+        <span>Cart</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="order" aria-label="Place Order">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+          <rect x="9" y="3" width="6" height="4" rx="1"/>
+          <path d="M9 14l2 2 4-4"/>
+        </svg>
+        <span>Order</span>
+      </button>
+    </nav>
+
+    <!-- ==================== OVERLAY BACKDROP ==================== -->
+    <div class="overlay-backdrop" id="overlay-backdrop" hidden></div>
+
+    <!-- ==================== SIDE DRAWER MENU ==================== -->
+    <aside class="side-drawer" id="side-drawer" aria-label="Navigation menu" hidden>
+      <div class="drawer-head">
+        <div>
+          <div class="brand-script brand-script-sm">Meemee Blooms</div>
+          <p class="drawer-sub">Little Things, Made with Love ♡</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-drawer-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="drawer-links">
+        <button type="button" class="drawer-link" data-nav="home">Home</button>
+        <button type="button" class="drawer-link" data-nav="store" data-category="all">Store</button>
+        <button type="button" class="drawer-link" data-action="open-wishlist">My Wishlist</button>
+        <button type="button" class="drawer-link" data-action="open-cart">My Cart</button>
+        <button type="button" class="drawer-link" data-nav="order">Place Order on WhatsApp</button>
+        <hr class="drawer-divider" />
+        <button type="button" class="drawer-link drawer-link-muted" data-action="replay-splash">Replay Welcome Screen</button>
+      </div>
+    </aside>
+
+    <!-- ==================== WISHLIST BOTTOM SHEET ==================== -->
+    <section class="bottom-sheet" id="sheet-wishlist" role="dialog" aria-modal="true" aria-labelledby="wishlist-title" hidden>
+      <div class="sheet-handle" id="wishlist-handle" aria-hidden="true"><span></span></div>
+      <div class="sheet-header">
+        <h2 id="wishlist-title">Wishlist</h2>
+        <div class="sheet-header-actions">
+          <button type="button" class="link-btn" id="btn-wishlist-select-all">Select All</button>
+          <button type="button" class="icon-close" data-close="sheet-wishlist" aria-label="Close wishlist">×</button>
+        </div>
+      </div>
+
+      <div class="sheet-body" id="wishlist-body"></div>
+
+      <div class="sheet-footer" id="wishlist-footer">
+        <button type="button" class="btn-add-cart-lg" id="btn-wishlist-to-cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="17" cy="20" r="1.5"/>
+            <path d="M3 4h2l2.4 10.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 7H6"/>
+          </svg>
+          <span id="wishlist-cta-text">Add to Cart</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== CART BOTTOM SHEET ==================== -->
+    <section class="bottom-sheet" id="sheet-cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
+      <div class="sheet-header">
+        <h2 id="cart-title">Your Cart</h2>
+        <button type="button" class="icon-close" data-close="sheet-cart" aria-label="Close cart">×</button>
+      </div>
+
+      <div class="sheet-body" id="cart-body"></div>
+
+      <div class="sheet-footer" id="cart-footer">
+        <div class="cart-totals">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">₹0</strong>
+        </div>
+        <button type="button" class="btn-add-cart-lg btn-cocoa" id="btn-proceed-order">
+          <span>Shop Now</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCT QUICK VIEW MODAL ==================== -->
+    <section class="bottom-sheet sheet-product" id="sheet-product" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
+      <button type="button" class="icon-close qv-close" data-close="sheet-product" aria-label="Close product details">×</button>
+      <div id="qv-body" class="sheet-body qv-body"></div>
+    </section>
+
+    <!-- ==================== WHATSAPP CONFIRMATION MODAL ==================== -->
+    <div class="modal-dialog" id="modal-whatsapp" role="dialog" aria-modal="true" aria-labelledby="wa-title" hidden>
+      <div class="modal-card">
+        <button type="button" class="icon-close modal-close" data-close="modal-whatsapp" aria-label="Close">×</button>
+        <div class="wa-icon-circle" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/>
+          </svg>
+        </div>
+        <h2 id="wa-title">Ready to Send!</h2>
+        <p class="modal-sub">Your order message is formatted and ready for WhatsApp.</p>
+        <pre class="wa-preview" id="wa-message-preview"></pre>
+        <div class="modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-wa-block" id="btn-wa-open">
+            Open WhatsApp
+          </a>
+          <button type="button" class="btn-outline-cream" id="btn-wa-copy">Copy Message</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <script>
+(()=>{const K='mb_demo';try{if(localStorage.getItem(K))return;
+const p=[['tulip','Tulip Bouquet','tulips',499],['daisy','Daisy Bouquet','bouquets',399],['giftbox','Flower Gift Box','gifts',699],['sunflower','Sunflower Bouquet','bouquets',549],['crochet','Crochet Flower','mini',299]]
+.map(([k,title,category,price])=>({id:'sample_'+k,title,category,price,oldPrice:0,detail:'',tag:'',description:'Demo product.',bestSeller:true,image:'sample-photos/prod-'+k+'.jpg'}));
+localStorage.setItem(K,JSON.stringify({products:p,settings:{currency:'₹',whatsappNumber:''}}))}catch{}})();
+</script>
+  <script src="app.js"></script>
+  
+
+</body>
+</html>
